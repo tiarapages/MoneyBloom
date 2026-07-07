@@ -29,7 +29,7 @@ export function AddExpenseModal({ open, onClose, onSuccess }: AddExpenseModalPro
 
   useEffect(() => {
     if (open) {
-      fetch("/api/categories")
+      fetch("/api/categories", { cache: "no-store" })
         .then((r) => r.json())
         .then((d) => setCategories(d.data ?? []));
     }
